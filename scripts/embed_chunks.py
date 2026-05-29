@@ -13,5 +13,5 @@ text = clean_text_2(Path(inp_path).read_text())
 chunk_fn = chunk_fixed if strategy == "fixed" else chunk_sliding
 chunks = chunk_fn(text)
 chunks_with_embeddings = embed_chunks(chunks)
-pickle_dump(chunks_with_embeddings, Path(out_path))
+pickle_dump(chunks_with_embeddings, out_path)
 print(f"{strategy} {len(chunks_with_embeddings)} chunks:embeddings → {out_path}")
