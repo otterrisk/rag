@@ -13,3 +13,13 @@ def pickle_load(file_path: str):
     path = Path(file_path)
     with path.open('rb') as f:
         return pickle.load(f)
+
+
+def pickle_load_all(dir_path: str):
+    res = {}
+    for path in Path(dir_path).glob('*.pkl'):
+        with path.open('rb') as f:
+            d = pickle.load(f)
+        if isinstance(d, dict):
+            res.update(d)
+    return res
