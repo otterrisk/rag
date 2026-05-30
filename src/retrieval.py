@@ -15,9 +15,10 @@ def search(query: str, store: dict[str, list[float]], top_k=5):
 def ask(query: str, store: dict[str, list[float]], top_k=3):
     chunks = search(query, store, top_k)
     context = "\n\n".join([c for c, _ in chunks]) if chunks else ""
-    prompt = f"Context:\n{context}\n\nQuestion: {query}\nAnswer:"
+    prompt = f"Use the context below to answer the question.\n\nContext:\n{context}\n\nQuestion: {query}"
     return ollama.generate(
         model="phi3.5",
         prompt=prompt,
-        system="Answer concisely in 2-3 sentences.",
+        system="You are a concise assistant. Answer in 2-3 sentences.",
+        options={"num_predict": 150},
     )["response"]
