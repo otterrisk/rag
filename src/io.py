@@ -15,9 +15,9 @@ def pickle_load(file_path: str):
         return pickle.load(f)
 
 
-def pickle_load_all(dir_path: str):
+def pickle_load_all(dir_path: str, pattern = '*.pkl'):
     res = {}
-    for path in Path(dir_path).glob('*.pkl'):
+    for path in Path(dir_path).glob(pattern):
         with path.open('rb') as f:
             d = pickle.load(f)
         if isinstance(d, dict):

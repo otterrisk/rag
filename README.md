@@ -58,3 +58,16 @@ make embeddings
 - [ ] Evaluation with RAGAS
 - [ ] FastAPI service
 - [ ] Docker Compose
+
+## Known Limitations
+
+**PDF parsing quality:** `pdftotext` treats the entire document as flat text,
+including appendices, bibliographies, and example prompts embedded in papers.
+This introduces noise into the corpus — e.g. a paper about RAG evaluation
+(yan2024_crag) contains an appendix with sample QA pairs that get indexed
+alongside the actual content, confusing retrieval.
+
+Potential mitigations (not implemented):
+- Section-aware parsing (e.g. PyMuPDF with layout analysis)
+- Filtering chunks below a similarity threshold before passing to LLM
+- Using arXiv LaTeX source instead of PDF
