@@ -9,6 +9,12 @@ def chunk_sliding(text, size=200, step=100):
     return [text[i:i + size] for i in range(0, len(text) - size + 1, step)]
 
 
+CHUNKING = {
+    "fixed": chunk_fixed,
+    "sliding": chunk_sliding,
+}
+
+
 def clean_text_1(text):
     return text.replace('\n', ' ')
 

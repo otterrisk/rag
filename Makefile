@@ -7,7 +7,7 @@ TXTS    := $(patsubst $(PAPERS_DIR)/%.pdf, $(TEXTS_DIR)/%.txt, $(PDFS))
 FIXED   := $(patsubst $(TEXTS_DIR)/%.txt, $(EMB_DIR)/%__fixed.pkl,  $(TXTS))
 SLIDING := $(patsubst $(TEXTS_DIR)/%.txt, $(EMB_DIR)/%__sliding.pkl, $(TXTS))
 
-.PHONY: all texts embeddings clean
+.PHONY: all texts embeddings vectorstore clean-vectorstore clean
 
 all: embeddings
 
@@ -23,6 +23,12 @@ $(EMB_DIR)/%__fixed.pkl: $(TEXTS_DIR)/%.txt
 
 $(EMB_DIR)/%__sliding.pkl: $(TEXTS_DIR)/%.txt
 	uv run python scripts/embed_chunks.py $< sliding $@
+
+vectorstore:
+	uv run python scripts/build_vectorstore.py
+
+clean-vectorstore:
+	rm -rf data/chromadb
 
 clean:
 	rm -f $(TEXTS_DIR)/*.txt $(EMB_DIR)/*.pkl
