@@ -11,15 +11,15 @@ PAPERS = {
     "2005.11401": "01_lewis2020_rag_original",
     "2004.04906": "02_karpukhin2020_dpr",
     # Group 2: Chunking & retrieval
-    "2312.06648": "03_liu2023_lost_in_the_middle",
-    "2409.04431": "04_wang2024_rag_best_practices",
+    "2307.03172": "03_liu2023_lost_in_the_middle",
+    "2407.01219": "04_wang2024_rag_best_practices",
     # Group 3: Evaluation
     "2309.15217": "05_es2023_ragas",
-    "2306.05685": "06_saad2023_ares",
+    "2311.09476": "06_saad2023_ares",
     # Group 4: Advanced RAG
     "2401.15884": "07_yan2024_crag",
-    "2312.10997": "08_asai2023_self_rag",
-    "2410.12837": "09_survey2024_rag_comprehensive",
+    "2310.11511": "08_asai2023_self_rag",
+    "2410.12837": "09_gupta2024_rag_comprehensive",
 }
 
 
