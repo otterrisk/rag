@@ -1,0 +1,308 @@
+[
+  {
+    "id": "01",
+    "question": "What is parametric and non-parametric memory in the RAG model according to Lewis et al. 2020?",
+    "ground_truth": "The parametric memory is a pre-trained seq2seq model, and the non-parametric memory is a dense vector index of Wikipedia.",
+    "type": "factual",
+    "sources": [
+      {
+        "arxiv_id": "2005.11401",
+        "filename": "01_lewis2020_rag_original",
+        "location": "page 1, abstract",
+        "quote": "We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever."
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "question": "Why are non-parametric memory models easier to adapt to new knowledge than parametric-only models?",
+    "ground_truth": "In contrast to parametric-only models, the behavior of non-parametric memory models can be easily updated at test time, without further training.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2005.11401",
+        "filename": "01_lewis2020_rag_original",
+        "location": "page 7, section 4.5",
+        "quote": "An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time. Parametric-only models like T5 or BART need further training to update their behavior as the world changes."
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "question": "What is the difference between the RAG-Sequence and the RAG-Token model?",
+    "ground_truth": "The RAG-Sequence model uses a single retrieved document to generate the entire output sequence, whereas the RAG-Token model can use different retrieved documents for different output tokens, allowing it to combine information from multiple documents.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2005.11401",
+        "filename": "01_lewis2020_rag_original",
+        "location": "page 3, section 2.1",
+        "quote": "The RAG-Sequence model uses the same retrieved document to generate the complete sequence. [...] In the RAG-Token model we can draw a different latent document for each target token and marginalize accordingly. This allows the generator to choose content from several documents when producing an answer."
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "question": "What negatives are used in DPR and which turned out the best?",
+    "ground_truth": "DPR uses three types of negatives: random passages, BM25-retrieved passages that do not contain the answer, and gold passages paired with other questions from the training set. The best-performing model uses gold negatives from the same mini-batch together with one BM25 negative passage.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2004.04906",
+        "filename": "02_karpukhin2020_dpr",
+        "location": "page 3, section 3.2",
+        "quote": "We consider three different types of negatives: (1) Random: any random passage from the corpus; (2) BM25: top passages returned by BM25 which don’t contain the answer but match most question tokens; (3) Gold: positive passages paired with other questions which appear in the training set. [...] Our best model uses gold passages from the same mini-batch and one BM25 negative passage."
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "question": "Why is a retrieval component required in open-domain question answering?",
+    "ground_truth": "A retrieval component reduces the number of candidate passages that the reader must consider, making real-time question answering feasible.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2004.04906",
+        "filename": "02_karpukhin2020_dpr",
+        "location": "page 7, section 5.4",
+        "quote": "The main reason that we require a retrieval component for open-domain QA is to reduce the number of candidate passages that the reader needs to consider, which is crucial for answering user’s questions in real-time."
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "question": "How does model performance differ when relevant information is located at the edges of the context versus the middle?",
+    "ground_truth": "Performance is highest when relevant information appears at the beginning or end of the context and significantly lower when the information is located in the middle.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2307.03172",
+        "filename": "03_liu2023_lost_in_the_middle",
+        "location": "page 2, section 1",
+        "quote": "we observe a distinctive U-shaped performance curve (Figure 1); language model performance is highest when relevant information occurs at the very beginning (primacy bias) or end of its input context (recency bias), and performance significantly degrades when models must access and use information in the middle of their input context"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "question": "What observation about reader and retriever performance motivates document reranking as a potential improvement?",
+    "ground_truth": "Reader performance saturates long before retriever performance, indicating that readers are not effectively using additional retrieved context. Combined with the observation that models use information near the beginning of the context more effectively, this motivates reranking documents so relevant information appears earlier.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2307.03172",
+        "filename": "03_liu2023_lost_in_the_middle",
+        "location": "page 10, section 5",
+        "quote": "We see that reader model performance saturates long before retriever performance saturates, indicating that readers are not effectively using the extra context. [...] These results, coupled with the observation that models are often better at retrieving and using information at the start or end of the input contexts, suggest that effective reranking of retrieved documents (pushing relevant information closer to the start of the input context) or ranked list truncation (retrieving fewer documents when appropriate; Arampatzis et al., 2009) may be promising directions for improving how language-model-based readers use retrieved context."
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "question": "How do larger and smaller chunks affect comprehension, retrieval recall, and processing time?",
+    "ground_truth": "Larger chunks improve comprehension by providing more context, but they increase processing time. Smaller chunks improve retrieval recall and reduce processing time, but they may provide insufficient context for comprehension.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2407.01219",
+        "filename": "04_wang2024_rag_best_practices",
+        "location": "page 5, section 3.2.1",
+        "quote": "Chunk size significantly impacts performance. Larger chunks provide more context, enhancing comprehension but increasing process time. Smaller chunks improve retrieval recall and reduce time but may lack sufficient context."
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "question": "How do extractive and abstractive summarization methods differ?",
+    "ground_truth": "Extractive summarization selects, scores, and ranks important sentences from the original text, whereas abstractive summarization synthesizes information from one or more documents and generates a rephrased, cohesive summary.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2407.01219",
+        "filename": "04_wang2024_rag_best_practices",
+        "location": "page 9, section 3.7",
+        "quote": "Summarization tasks can be extractive or abstractive. Extractive methods segment text into sentences, then score and rank them based on importance. Abstractive compressors synthesize information from multiple documents to rephrase and generate a cohesive summary."
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "question": "Why are LLMs not a complete replacement for external knowledge sources?",
+    "ground_truth": "LLMs cannot provide information about events that happened after they were trained, and they may fail to recall knowledge that appears only rarely in their training data.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2309.15217",
+        "filename": "05_es2023_ragas",
+        "location": "page 1, section 1",
+        "quote": "the idea of using LLMs as knowledge bases still has two fundamental limitations. First, LLMs are not able to answer questions about events that have happened after they were trained. Second, even the largest models struggle to memorise knowledge that is only rarely mentioned in the training corpus."
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "question": "Why does DPR use dot product rather than cosine similarity as its passage-question similarity function?",
+    "ground_truth": "DPR requires a decomposable similarity function so that passage representations can be precomputed offline. Cosine similarity and dot product are equivalent for unit vectors, and ablation studies found other similarity functions perform comparably. DPR therefore uses the simpler inner product function and focuses on improving retrieval quality by learning better encoders.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2004.04906",
+        "filename": "02_karpukhin2020_dpr",
+        "location": "page 3, section 3.1",
+        "quote": "the similarity function needs to be decomposable so that the representations of the collection of passages can be precomputed. [...] cosine is equivalent to inner product for unit vectors [...] As our ablation study finds other similarity functions perform comparably, we thus choose the simpler inner product function and improve the dense passage retriever by learning better encoders."
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "question": "How does ARES differ from existing RAG evaluation systems such as RAGAS?",
+    "ground_truth": "ARES generates tailored LLM judges for each component of a RAG pipeline, which improves evaluation precision and accuracy. It also provides confidence intervals for its scores using prediction-powered inference.",
+    "type": "cross_paper",
+    "sources": [
+      {
+        "arxiv_id": "2311.09476",
+        "filename": "06_saad2023_ares",
+        "location": "page 1, section 1",
+        "quote": "ARES is the first automated RAG evaluation system to generate tailored LLM judges for each component of a RAG pipeline, leading to substantial boosts in evaluation precision and accuracy compared to existing approaches like RAGAS. Furthermore, unlike existing RAG evaluation systems, ARES provides confidence intervals for its scoring by leveraging prediction-powered inference"
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "question": "What are the two extreme approaches to evaluating RAG systems discussed in the text?",
+    "ground_truth": "One approach is to report average scores predicted by a synthetically-trained LLM judge on unlabeled data. The other is to evaluate systems solely against a small human-annotated validation set by measuring agreement with human judgments.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2311.09476",
+        "filename": "06_saad2023_ares",
+        "location": "page 4, section 3.3",
+        "quote": "In principle, we could simply report these average scores as quality metrics for each RAG system. However, these scores reflect entirely unlabeled data with predictions from a synthetically trained LLM judge, and hence they may not be entirely accurate. As an extreme alternative, we could use just the small human preference validation set discussed previously for evaluation, reporting the extent to which each RAG system agrees with (or deviates from) the human annotations."
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "question": "Why does the Ambiguous action improve the robustness of CRAG?",
+    "ground_truth": "Using only the Correct and Incorrect actions makes CRAG highly dependent on the accuracy of the retrieval evaluator because every input triggers a distinct knowledge switch. The Ambiguous action mitigates this dependence by providing an intermediate option when the evaluator is uncertain.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2401.15884",
+        "filename": "07_yan2024_crag",
+        "location": "page 5, section 4.3",
+        "quote": "Preliminary experiments of employing only the Correct and Incorrect actions show that the efficacy of CRAG was easily affected by the accuracy of the retrieval evaluator. The reason might be the distinct knowledge switch for all input cases, regardless of the level of confidence in their judgment. The design of the Ambiguous action significantly helps to mitigate the dependence on the accuracy of the retrieval evaluator."
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "question": "How does the retrieval evaluator contribute to CRAG's self-correction capabilities?",
+    "ground_truth": "The retrieval evaluator estimates retrieval quality and selectively triggers different knowledge retrieval actions. Combined with web search and optimized knowledge utilization, this improves CRAG's ability to automatically correct retrieval errors and make efficient use of retrieved documents.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2401.15884",
+        "filename": "07_yan2024_crag",
+        "location": "page 10, section 6",
+        "quote": "Essentially, a lightweight retrieval evaluator is to estimate and trigger three knowledge retrieval actions discriminately. With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents."
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "question": "How does SELF-RAG use reflection tokens to improve both training and inference?",
+    "ground_truth": "During training, reflection tokens help the model learn retrieval, generation, and self-critique behaviors. During inference, they enable control over the model's behavior by guiding how it responds.",
+    "type": "conceptual",
+    "sources": [
+      {
+        "arxiv_id": "2310.11511",
+        "filename": "08_asai2023_self_rag",
+        "location": "page 10, section 6",
+        "quote": "SELF-RAG trains an LM to learn to retrieve, generate, and critique text passages and its own generation by predicting the next tokens from its original vocabulary as well as newly added special tokens, called reflection tokens. SELF-RAG further enables the tailoring of LM behaviors at test time by leveraging reflection tokens."
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "question": "How does Self-RAG extend the original RAG framework?",
+    "ground_truth": "While the original RAG framework combines a parametric language model with a non-parametric retrieval index, Self-RAG additionally learns when retrieval is beneficial and uses self-reflection to improve response quality and factuality.",
+    "type": "cross_paper",
+    "sources": [
+      {
+        "arxiv_id": "2005.11401",
+        "filename": "01_lewis2020_rag_original",
+        "location": "page 1, abstract",
+        "quote": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) - models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia"
+      },
+      {
+        "arxiv_id": "2310.11511",
+        "filename": "08_asai2023_self_rag",
+        "location": "page 1, abstract",
+        "quote": "Indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce Self-RAG that enhances an LM's quality and factuality through retrieval and self-reflection."
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "question": "How can primacy and recency biases explain the superior performance of the Reverse configuration?",
+    "ground_truth": "The Reverse configuration places more relevant information closer to the query, making it more likely to appear in positions where language models perform best. This aligns with the observed primacy and recency biases, which favor information located near the beginning or end of the context.",
+    "type": "cross_paper",
+    "sources": [
+      {
+        "arxiv_id": "2307.03172",
+        "filename": "03_liu2023_lost_in_the_middle",
+        "location": "page 2, section 1",
+        "quote": "language model performance is highest when relevant information occurs at the very beginning (primacy bias) or end of its input context (recency bias), and performance significantly degrades when models must access and use information in the middle of their input context"
+      },
+      {
+        "arxiv_id": "2407.01219",
+        "filename": "04_wang2024_rag_best_practices",
+        "location": "page 12, section 4.2",
+        "quote": "The Reverse configuration exhibited superior performance, achieving an RAG score of 0.560. This indicates that positioning more relevant context closer to the query leads to optimal outcomes."
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "question": "What chunking strategy does the RAGAS framework recommend for preprocessing documents before indexing?",
+    "ground_truth": "The provided context does not contain this information. The RAGAS framework focuses on evaluation metrics, not on preprocessing or chunking strategies.",
+    "type": "negative",
+    "sources": [
+      {
+        "arxiv_id": "2309.15217",
+        "filename": "05_es2023_ragas",
+        "location": "page 1, abstract",
+        "quote": "We introduce RAGAS, a framework for reference-free evaluation of RAG pipelines."
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "question": "How many additional computations does Self-RAG always perform compared to standard RAG?",
+    "ground_truth": "The provided context does not define a fixed number of additional computations. Because Self-RAG adapts its generation strategy to the input, its computational overhead cannot be precisely determined.",
+    "type": "negative",
+    "sources": [
+      {
+        "arxiv_id": "2401.15884",
+        "filename": "07_yan2024_crag",
+        "location": "page 10, section 5.8",
+        "quote": "Due to the adaptive nature of Self-RAG, which varies its generation strategies based on input, the computational overhead cannot be precisely determined."
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "question": "What are the three metrics used by RAGAS to evaluate a RAG pipeline without reference answers?",
+    "ground_truth": "RAGAS uses Faithfulness (whether the answer is grounded in the retrieved context), Answer Relevance (whether the answer addresses the question), and Context Relevance (whether the retrieved context is focused and contains little irrelevant information).",
+    "type": "factual",
+    "sources": [
+      {
+        "arxiv_id": "2309.15217",
+        "filename": "05_es2023_ragas",
+        "location": "page 2, section 3",
+        "quote": "we use three metrics: faithfulness of the answer, answer relevance and context relevance"
+      }
+    ]
+  }
+]
