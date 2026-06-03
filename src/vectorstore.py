@@ -3,7 +3,7 @@ from pathlib import Path
 import chromadb
 from chromadb.errors import NotFoundError
 
-from src.embedding import embed
+from src.embedding import embed, MODEL
 from src.pipeline import from_text_file
 
 DB_PATH = Path(__file__).parent.parent / "data" / "chromadb"
@@ -20,9 +20,9 @@ def create_records(dir_path: str, strategy: str):
     return result
 
 
-def build_collection(records, strategy, model):
+def build_collection(records, strategy):
     client = chromadb.PersistentClient(path=DB_PATH)
-    name = collection_name(strategy, model)
+    name = collection_name(strategy, MODEL)
     try:
         client.delete_collection(name)
     except NotFoundError:
@@ -36,9 +36,9 @@ def build_collection(records, strategy, model):
     return collection
 
 
-def get_collection(strategy: str, model: str):
+def get_collection(strategy: str):
     client = chromadb.PersistentClient(path=DB_PATH)
-    return client.get_collection(collection_name(strategy, model))
+    return client.get_collection(collection_name(strategy, MODEL))
 
 
 def collection_name(strategy: str, model: str) -> str:
