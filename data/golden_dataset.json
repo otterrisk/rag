@@ -7,7 +7,7 @@
     "sources": [
       {
         "arxiv_id": "2005.11401",
-        "filename": "01_lewis2020_rag_original",
+        "filename": "01_lewis2020_rag_original.txt",
         "location": "page 1, abstract",
         "quote": "We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever."
       }
@@ -21,7 +21,7 @@
     "sources": [
       {
         "arxiv_id": "2005.11401",
-        "filename": "01_lewis2020_rag_original",
+        "filename": "01_lewis2020_rag_original.txt",
         "location": "page 7, section 4.5",
         "quote": "An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time. Parametric-only models like T5 or BART need further training to update their behavior as the world changes."
       }
@@ -35,7 +35,7 @@
     "sources": [
       {
         "arxiv_id": "2005.11401",
-        "filename": "01_lewis2020_rag_original",
+        "filename": "01_lewis2020_rag_original.txt",
         "location": "page 3, section 2.1",
         "quote": "The RAG-Sequence model uses the same retrieved document to generate the complete sequence. [...] In the RAG-Token model we can draw a different latent document for each target token and marginalize accordingly. This allows the generator to choose content from several documents when producing an answer."
       }
@@ -49,7 +49,7 @@
     "sources": [
       {
         "arxiv_id": "2004.04906",
-        "filename": "02_karpukhin2020_dpr",
+        "filename": "02_karpukhin2020_dpr.txt",
         "location": "page 3, section 3.2",
         "quote": "We consider three different types of negatives: (1) Random: any random passage from the corpus; (2) BM25: top passages returned by BM25 which don’t contain the answer but match most question tokens; (3) Gold: positive passages paired with other questions which appear in the training set. [...] Our best model uses gold passages from the same mini-batch and one BM25 negative passage."
       }
@@ -63,7 +63,7 @@
     "sources": [
       {
         "arxiv_id": "2004.04906",
-        "filename": "02_karpukhin2020_dpr",
+        "filename": "02_karpukhin2020_dpr.txt",
         "location": "page 7, section 5.4",
         "quote": "The main reason that we require a retrieval component for open-domain QA is to reduce the number of candidate passages that the reader needs to consider, which is crucial for answering user’s questions in real-time."
       }
@@ -77,7 +77,7 @@
     "sources": [
       {
         "arxiv_id": "2307.03172",
-        "filename": "03_liu2023_lost_in_the_middle",
+        "filename": "03_liu2023_lost_in_the_middle.txt",
         "location": "page 2, section 1",
         "quote": "we observe a distinctive U-shaped performance curve (Figure 1); language model performance is highest when relevant information occurs at the very beginning (primacy bias) or end of its input context (recency bias), and performance significantly degrades when models must access and use information in the middle of their input context"
       }
@@ -91,7 +91,7 @@
     "sources": [
       {
         "arxiv_id": "2307.03172",
-        "filename": "03_liu2023_lost_in_the_middle",
+        "filename": "03_liu2023_lost_in_the_middle.txt",
         "location": "page 10, section 5",
         "quote": "We see that reader model performance saturates long before retriever performance saturates, indicating that readers are not effectively using the extra context. [...] These results, coupled with the observation that models are often better at retrieving and using information at the start or end of the input contexts, suggest that effective reranking of retrieved documents (pushing relevant information closer to the start of the input context) or ranked list truncation (retrieving fewer documents when appropriate; Arampatzis et al., 2009) may be promising directions for improving how language-model-based readers use retrieved context."
       }
@@ -105,7 +105,7 @@
     "sources": [
       {
         "arxiv_id": "2407.01219",
-        "filename": "04_wang2024_rag_best_practices",
+        "filename": "04_wang2024_rag_best_practices.txt",
         "location": "page 5, section 3.2.1",
         "quote": "Chunk size significantly impacts performance. Larger chunks provide more context, enhancing comprehension but increasing process time. Smaller chunks improve retrieval recall and reduce time but may lack sufficient context."
       }
@@ -119,7 +119,7 @@
     "sources": [
       {
         "arxiv_id": "2407.01219",
-        "filename": "04_wang2024_rag_best_practices",
+        "filename": "04_wang2024_rag_best_practices.txt",
         "location": "page 9, section 3.7",
         "quote": "Summarization tasks can be extractive or abstractive. Extractive methods segment text into sentences, then score and rank them based on importance. Abstractive compressors synthesize information from multiple documents to rephrase and generate a cohesive summary."
       }
@@ -133,7 +133,7 @@
     "sources": [
       {
         "arxiv_id": "2309.15217",
-        "filename": "05_es2023_ragas",
+        "filename": "05_es2023_ragas.txt",
         "location": "page 1, section 1",
         "quote": "the idea of using LLMs as knowledge bases still has two fundamental limitations. First, LLMs are not able to answer questions about events that have happened after they were trained. Second, even the largest models struggle to memorise knowledge that is only rarely mentioned in the training corpus."
       }
@@ -147,7 +147,7 @@
     "sources": [
       {
         "arxiv_id": "2004.04906",
-        "filename": "02_karpukhin2020_dpr",
+        "filename": "02_karpukhin2020_dpr.txt",
         "location": "page 3, section 3.1",
         "quote": "the similarity function needs to be decomposable so that the representations of the collection of passages can be precomputed. [...] cosine is equivalent to inner product for unit vectors [...] As our ablation study finds other similarity functions perform comparably, we thus choose the simpler inner product function and improve the dense passage retriever by learning better encoders."
       }
@@ -161,7 +161,7 @@
     "sources": [
       {
         "arxiv_id": "2311.09476",
-        "filename": "06_saad2023_ares",
+        "filename": "06_saad2023_ares.txt",
         "location": "page 1, section 1",
         "quote": "ARES is the first automated RAG evaluation system to generate tailored LLM judges for each component of a RAG pipeline, leading to substantial boosts in evaluation precision and accuracy compared to existing approaches like RAGAS. Furthermore, unlike existing RAG evaluation systems, ARES provides confidence intervals for its scoring by leveraging prediction-powered inference"
       }
@@ -175,7 +175,7 @@
     "sources": [
       {
         "arxiv_id": "2311.09476",
-        "filename": "06_saad2023_ares",
+        "filename": "06_saad2023_ares.txt",
         "location": "page 4, section 3.3",
         "quote": "In principle, we could simply report these average scores as quality metrics for each RAG system. However, these scores reflect entirely unlabeled data with predictions from a synthetically trained LLM judge, and hence they may not be entirely accurate. As an extreme alternative, we could use just the small human preference validation set discussed previously for evaluation, reporting the extent to which each RAG system agrees with (or deviates from) the human annotations."
       }
@@ -189,7 +189,7 @@
     "sources": [
       {
         "arxiv_id": "2401.15884",
-        "filename": "07_yan2024_crag",
+        "filename": "07_yan2024_crag.txt",
         "location": "page 5, section 4.3",
         "quote": "Preliminary experiments of employing only the Correct and Incorrect actions show that the efficacy of CRAG was easily affected by the accuracy of the retrieval evaluator. The reason might be the distinct knowledge switch for all input cases, regardless of the level of confidence in their judgment. The design of the Ambiguous action significantly helps to mitigate the dependence on the accuracy of the retrieval evaluator."
       }
@@ -203,7 +203,7 @@
     "sources": [
       {
         "arxiv_id": "2401.15884",
-        "filename": "07_yan2024_crag",
+        "filename": "07_yan2024_crag.txt",
         "location": "page 10, section 6",
         "quote": "Essentially, a lightweight retrieval evaluator is to estimate and trigger three knowledge retrieval actions discriminately. With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents."
       }
@@ -217,7 +217,7 @@
     "sources": [
       {
         "arxiv_id": "2310.11511",
-        "filename": "08_asai2023_self_rag",
+        "filename": "08_asai2023_self_rag.txt",
         "location": "page 10, section 6",
         "quote": "SELF-RAG trains an LM to learn to retrieve, generate, and critique text passages and its own generation by predicting the next tokens from its original vocabulary as well as newly added special tokens, called reflection tokens. SELF-RAG further enables the tailoring of LM behaviors at test time by leveraging reflection tokens."
       }
@@ -231,13 +231,13 @@
     "sources": [
       {
         "arxiv_id": "2005.11401",
-        "filename": "01_lewis2020_rag_original",
+        "filename": "01_lewis2020_rag_original.txt",
         "location": "page 1, abstract",
         "quote": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) - models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia"
       },
       {
         "arxiv_id": "2310.11511",
-        "filename": "08_asai2023_self_rag",
+        "filename": "08_asai2023_self_rag.txt",
         "location": "page 1, abstract",
         "quote": "Indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce Self-RAG that enhances an LM's quality and factuality through retrieval and self-reflection."
       }
@@ -251,13 +251,13 @@
     "sources": [
       {
         "arxiv_id": "2307.03172",
-        "filename": "03_liu2023_lost_in_the_middle",
+        "filename": "03_liu2023_lost_in_the_middle.txt",
         "location": "page 2, section 1",
         "quote": "language model performance is highest when relevant information occurs at the very beginning (primacy bias) or end of its input context (recency bias), and performance significantly degrades when models must access and use information in the middle of their input context"
       },
       {
         "arxiv_id": "2407.01219",
-        "filename": "04_wang2024_rag_best_practices",
+        "filename": "04_wang2024_rag_best_practices.txt",
         "location": "page 12, section 4.2",
         "quote": "The Reverse configuration exhibited superior performance, achieving an RAG score of 0.560. This indicates that positioning more relevant context closer to the query leads to optimal outcomes."
       }
@@ -271,7 +271,7 @@
     "sources": [
       {
         "arxiv_id": "2309.15217",
-        "filename": "05_es2023_ragas",
+        "filename": "05_es2023_ragas.txt",
         "location": "page 1, abstract",
         "quote": "We introduce RAGAS, a framework for reference-free evaluation of RAG pipelines."
       }
@@ -285,7 +285,7 @@
     "sources": [
       {
         "arxiv_id": "2401.15884",
-        "filename": "07_yan2024_crag",
+        "filename": "07_yan2024_crag.txt",
         "location": "page 10, section 5.8",
         "quote": "Due to the adaptive nature of Self-RAG, which varies its generation strategies based on input, the computational overhead cannot be precisely determined."
       }
@@ -299,7 +299,7 @@
     "sources": [
       {
         "arxiv_id": "2309.15217",
-        "filename": "05_es2023_ragas",
+        "filename": "05_es2023_ragas.txt",
         "location": "page 2, section 3",
         "quote": "we use three metrics: faithfulness of the answer, answer relevance and context relevance"
       }
