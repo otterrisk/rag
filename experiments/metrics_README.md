@@ -26,12 +26,22 @@
 
 ## Results
 
+Recall@k
 ```
-strategy | recall@1 | recall@3 | recall@5 | MRR@5
----------|----------|----------|----------|------
-fixed    |  0.1053  |  0.1491  |  0.1930  | 0.179
-sliding  |  0.0482  |  0.1307  |  0.1868  | 0.313
+strategy | recall@1 | recall@3 | recall@5
+---------|----------|----------|---------
+fixed    |  0.1053  |  0.1491  |  0.1930
+sliding  |  0.0482  |  0.1307  |  0.1868
 ```
+
+Mean Reciprocal Rank
+```
+strategy |   MRR@1  |   MRR@3  |   MRR@5
+---------|----------|----------|--------
+fixed    |  0.1053  |  0.1579  |  0.1789
+sliding  |  0.1579  |  0.2895  |  0.3132
+```
+
 
 ## Preliminary Conclusions
 
