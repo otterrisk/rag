@@ -1,4 +1,10 @@
 import re
+from enum import StrEnum, auto
+
+
+class ChunkingStrategy(StrEnum):
+    FIXED = auto()
+    SLIDING = auto()
 
 
 def chunk_fixed(text, size=200):

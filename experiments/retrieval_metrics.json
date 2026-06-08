@@ -1,0 +1,33 @@
+{
+  "chunk_size": 200,
+  "sliding_step": 100,
+  "n_questions": 19,
+  "fixed": {
+    "k1": {
+      "recall": 0.1053,
+      "mrr": 0.1053
+    },
+    "k3": {
+      "recall": 0.1491,
+      "mrr": 0.1579
+    },
+    "k5": {
+      "recall": 0.193,
+      "mrr": 0.1789
+    }
+  },
+  "sliding": {
+    "k1": {
+      "recall": 0.0482,
+      "mrr": 0.1579
+    },
+    "k3": {
+      "recall": 0.1307,
+      "mrr": 0.2895
+    },
+    "k5": {
+      "recall": 0.1868,
+      "mrr": 0.3132
+    }
+  }
+}

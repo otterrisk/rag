@@ -1,0 +1,222 @@
+[
+  {
+    "id": "01",
+    "question": "What is parametric and non-parametric memory in the RAG model according to Lewis et al. 2020?",
+    "relevant_chunks": [
+      "01_lewis2020_rag_original_43",
+      "01_lewis2020_rag_original_44",
+      "01_lewis2020_rag_original_12",
+      "01_lewis2020_rag_original_13"
+    ]
+  },
+  {
+    "id": "02",
+    "question": "Why are non-parametric memory models easier to adapt to new knowledge than parametric-only models?",
+    "relevant_chunks": [
+      "01_lewis2020_rag_original_281",
+      "01_lewis2020_rag_original_282",
+      "01_lewis2020_rag_original_280"
+    ]
+  },
+  {
+    "id": "03",
+    "question": "What is the difference between the RAG-Sequence and the RAG-Token model?",
+    "relevant_chunks": [
+      "01_lewis2020_rag_original_88",
+      "01_lewis2020_rag_original_89",
+      "01_lewis2020_rag_original_82",
+      "01_lewis2020_rag_original_81",
+      "01_lewis2020_rag_original_87"
+    ]
+  },
+  {
+    "id": "04",
+    "question": "What negatives are used in DPR and which turned out the best?",
+    "relevant_chunks": [
+      "02_karpukhin2020_dpr_126",
+      "02_karpukhin2020_dpr_125",
+      "02_karpukhin2020_dpr_122",
+      "02_karpukhin2020_dpr_124",
+      "02_karpukhin2020_dpr_123",
+      "02_karpukhin2020_dpr_127"
+    ]
+  },
+  {
+    "id": "05",
+    "question": "Why is a retrieval component required in open-domain question answering?",
+    "relevant_chunks": [
+      "02_karpukhin2020_dpr_270",
+      "02_karpukhin2020_dpr_271",
+      "02_karpukhin2020_dpr_269"
+    ]
+  },
+  {
+    "id": "06",
+    "question": "How does model performance differ when relevant information is located at the edges of the context versus the middle?",
+    "relevant_chunks": [
+      "03_liu2023_lost_in_the_middle_25",
+      "03_liu2023_lost_in_the_middle_182",
+      "03_liu2023_lost_in_the_middle_57",
+      "03_liu2023_lost_in_the_middle_56",
+      "03_liu2023_lost_in_the_middle_26",
+      "03_liu2023_lost_in_the_middle_572",
+      "03_liu2023_lost_in_the_middle_571",
+      "03_liu2023_lost_in_the_middle_337",
+      "03_liu2023_lost_in_the_middle_176",
+      "03_liu2023_lost_in_the_middle_181",
+      "03_liu2023_lost_in_the_middle_54",
+      "03_liu2023_lost_in_the_middle_55"
+    ]
+  },
+  {
+    "id": "07",
+    "question": "What observation about reader and retriever performance motivates document reranking as a potential improvement?",
+    "relevant_chunks": [
+      "03_liu2023_lost_in_the_middle_377",
+      "03_liu2023_lost_in_the_middle_381",
+      "03_liu2023_lost_in_the_middle_379",
+      "03_liu2023_lost_in_the_middle_384",
+      "03_liu2023_lost_in_the_middle_383",
+      "03_liu2023_lost_in_the_middle_378",
+      "03_liu2023_lost_in_the_middle_385",
+      "03_liu2023_lost_in_the_middle_382"
+    ]
+  },
+  {
+    "id": "08",
+    "question": "How do larger and smaller chunks affect comprehension, retrieval recall, and processing time?",
+    "relevant_chunks": [
+      "04_wang2024_rag_best_practices_171",
+      "04_wang2024_rag_best_practices_170",
+      "04_wang2024_rag_best_practices_169"
+    ]
+  },
+  {
+    "id": "09",
+    "question": "How do extractive and abstractive summarization methods differ?",
+    "relevant_chunks": [
+      "04_wang2024_rag_best_practices_319",
+      "04_wang2024_rag_best_practices_321",
+      "04_wang2024_rag_best_practices_320"
+    ]
+  },
+  {
+    "id": "10",
+    "question": "Why are LLMs not a complete replacement for external knowledge sources?",
+    "relevant_chunks": [
+      "05_es2023_ragas_20",
+      "05_es2023_ragas_21",
+      "05_es2023_ragas_22",
+      "05_es2023_ragas_19"
+    ]
+  },
+  {
+    "id": "11",
+    "question": "Why does DPR use dot product rather than cosine similarity as its passage-question similarity function?",
+    "relevant_chunks": [
+      "02_karpukhin2020_dpr_95",
+      "02_karpukhin2020_dpr_101",
+      "02_karpukhin2020_dpr_94",
+      "02_karpukhin2020_dpr_99",
+      "02_karpukhin2020_dpr_100"
+    ]
+  },
+  {
+    "id": "12",
+    "question": "How does ARES differ from existing RAG evaluation systems such as RAGAS?",
+    "relevant_chunks": [
+      "06_saad2023_ares_33",
+      "06_saad2023_ares_34",
+      "06_saad2023_ares_35",
+      "06_saad2023_ares_36"
+    ]
+  },
+  {
+    "id": "13",
+    "question": "What are the two extreme approaches to evaluating RAG systems discussed in the text?",
+    "relevant_chunks": [
+      "06_saad2023_ares_145",
+      "06_saad2023_ares_147",
+      "06_saad2023_ares_148",
+      "06_saad2023_ares_149",
+      "06_saad2023_ares_144",
+      "06_saad2023_ares_146"
+    ]
+  },
+  {
+    "id": "14",
+    "question": "Why does the Ambiguous action improve the robustness of CRAG?",
+    "relevant_chunks": [
+      "07_yan2024_crag_201",
+      "07_yan2024_crag_200",
+      "07_yan2024_crag_197",
+      "07_yan2024_crag_198",
+      "07_yan2024_crag_199"
+    ]
+  },
+  {
+    "id": "15",
+    "question": "How does the retrieval evaluator contribute to CRAG's self-correction capabilities?",
+    "relevant_chunks": [
+      "07_yan2024_crag_378",
+      "07_yan2024_crag_380",
+      "07_yan2024_crag_71",
+      "07_yan2024_crag_70",
+      "07_yan2024_crag_377",
+      "07_yan2024_crag_379"
+    ]
+  },
+  {
+    "id": "16",
+    "question": "How does SELF-RAG use reflection tokens to improve both training and inference?",
+    "relevant_chunks": [
+      "08_asai2023_self_rag_439",
+      "08_asai2023_self_rag_438",
+      "08_asai2023_self_rag_440",
+      "08_asai2023_self_rag_437"
+    ]
+  },
+  {
+    "id": "17",
+    "question": "How does Self-RAG extend the original RAG framework?",
+    "relevant_chunks": [
+      "01_lewis2020_rag_original_11",
+      "01_lewis2020_rag_original_10",
+      "08_asai2023_self_rag_8",
+      "01_lewis2020_rag_original_13",
+      "08_asai2023_self_rag_7",
+      "08_asai2023_self_rag_6",
+      "01_lewis2020_rag_original_12"
+    ]
+  },
+  {
+    "id": "18",
+    "question": "How can primacy and recency biases explain the superior performance of the Reverse configuration?",
+    "relevant_chunks": [
+      "03_liu2023_lost_in_the_middle_25",
+      "04_wang2024_rag_best_practices_414",
+      "03_liu2023_lost_in_the_middle_182",
+      "03_liu2023_lost_in_the_middle_57",
+      "03_liu2023_lost_in_the_middle_56",
+      "03_liu2023_lost_in_the_middle_26",
+      "03_liu2023_lost_in_the_middle_572",
+      "04_wang2024_rag_best_practices_412",
+      "03_liu2023_lost_in_the_middle_571",
+      "04_wang2024_rag_best_practices_413",
+      "03_liu2023_lost_in_the_middle_337",
+      "03_liu2023_lost_in_the_middle_176",
+      "03_liu2023_lost_in_the_middle_181",
+      "03_liu2023_lost_in_the_middle_54",
+      "03_liu2023_lost_in_the_middle_55"
+    ]
+  },
+  {
+    "id": "21",
+    "question": "What are the three metrics used by RAGAS to evaluate a RAG pipeline without reference answers?",
+    "relevant_chunks": [
+      "05_es2023_ragas_204",
+      "05_es2023_ragas_203",
+      "05_es2023_ragas_202"
+    ]
+  }
+]

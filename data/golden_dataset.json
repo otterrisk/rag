@@ -300,8 +300,8 @@
       {
         "arxiv_id": "2309.15217",
         "filename": "05_es2023_ragas.txt",
-        "location": "page 2, section 3",
-        "quote": "we use three metrics: faithfulness of the answer, answer relevance and context relevance"
+        "location": "page 5, section 6",
+        "quote": "we have argued the need for an evaluation framework that can assess faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the question) and context relevance (i.e. is the retrieved context sufficiently focused)"
       }
     ]
   }
