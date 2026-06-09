@@ -24,7 +24,7 @@ def plot_retrieval_metrics(p: RetrievalParams, metrics: dict) -> plt.Figure:
         ax.legend()
         ax.grid(alpha=0.3)
 
-    fig.suptitle(f"Retrieval metrics — chunk_size={p.params.size}, step={p.params.step}", y=1.02)
+    fig.suptitle(f"Retrieval metrics — model={p.model}, chunk_size={p.params.size}, step={p.params.step}", y=1.02)
     plt.tight_layout()
 
     return fig
