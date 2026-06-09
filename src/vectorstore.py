@@ -3,7 +3,7 @@ from pathlib import Path
 import chromadb
 
 from src.chunking import clean_text_2, CHUNKING
-from src.embedding import embed, embed_chunks
+from src.embedding import embed_chunks
 from src.params import RetrievalParams
 
 DB_PATH = Path(__file__).parent.parent / "data" / "chromadb"
@@ -48,11 +48,3 @@ def get_collection(p: RetrievalParams):
 def collection_name(p: RetrievalParams) -> str:
     step = f"_step{p.params.step}" if p.params.step else ""
     return f"{p.strategy}_size{p.params.size}{step}_{p.model}"
-
-
-def query_collection(collection, query_text, top_k):
-    query_embedding = embed(query_text)
-    return collection.query(
-        query_embeddings=[query_embedding],
-        n_results=top_k,
-    )

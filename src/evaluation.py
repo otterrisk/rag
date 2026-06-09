@@ -2,7 +2,7 @@ from src.annotation import find_all_relevant
 from src.embedding import embed
 from src.io import golden_dataset
 from src.params import RetrievalParams
-from src.vectorstore import get_collection, query_collection
+from src.vectorstore import get_collection
 
 
 def recall_at_k(relevant: list[str], retrieved: list[str], k: int) -> float:
