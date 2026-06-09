@@ -20,7 +20,7 @@ for model, sizes in GROUPED_PARAMS.items():
             print(f"  Strategy: {strategy}, params: {params}")
             result[strategy] = {}
             for k in TOP_KS:
-                rak, mrr = metrics(params, top_k=k)
+                _, rak, mrr = metrics(params, top_k=k)
                 result[strategy][f"k{k}"] = {
                     "recall": round(mean(rak), 4),
                     "mrr": round(mean(mrr), 4),

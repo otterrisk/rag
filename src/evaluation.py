@@ -26,18 +26,17 @@ def mean(vals: list[float]) -> float:
 
 def metrics(p: RetrievalParams, top_k: int):
     collection = get_collection(p)
-    rak, mrr = [], []
+    ids, rak, mrr = [], [], []
     for record in list(golden_dataset()):
         if record["type"] == "negative":
             continue
-        question = record["question"]
         refs = [(r["quote"], r["filename"]) for r in record["sources"]]
         relevant = find_all_relevant(collection, refs)
-        query_embedding = embed(question, model=p.model)
         retrieved = collection.query(
-            query_embeddings=[query_embedding],
+            query_embeddings=[embed(record["question"], model=p.model)],
             n_results=top_k,
         )["ids"][0]
+        ids.append(record["id"])
         rak.append(recall_at_k(relevant, retrieved, top_k))
         mrr.append(mean_reciprocal_rank(relevant, retrieved))
-    return rak, mrr
+    return ids, rak, mrr

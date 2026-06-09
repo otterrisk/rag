@@ -15,7 +15,7 @@ Work in progress - see roadmap below.
 
 - Python 3.11+
 - [uv](https://docs.astral.sh/uv/)
-- [Ollama](https://ollama.com/) with `nomic-embed-text` pulled
+- [Ollama](https://ollama.com/) with `nomic-embed-text`, `mxbai-embed-large` pulled
 - `pdftotext` - part of poppler: `sudo apt install poppler-utils`
 
 ## Setup
@@ -25,6 +25,7 @@ git clone https://github.com/repo
 cd repo
 uv pip install -e .
 ollama pull nomic-embed-text
+ollama pull mxbai-embed-large
 ```
 
 ## Usage

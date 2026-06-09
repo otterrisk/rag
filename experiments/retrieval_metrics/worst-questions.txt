@@ -1,0 +1,198 @@
+Worst question IDs: ['05', '16', '17', '21']
+
+05 | conceptual | Why is a retrieval component required in open-domain question answering?
+---
+02_karpukhin2020_dpr_1 | When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.1
+
+1
+
+Introduction
+
+Open-domain question answering (QA) (Voorhees, 1999) is a task that answers factoid questions using a large collection of documents. While early QA systems are often complicated and consist of multiple components (Ferrucci (2012); Moldovan et al. (2003), inter alia), the advances of reading comprehension models suggest a much simplified two-stage framework: (1) a context retriever first selects a small subset of passages where some of them contain the answer to the question, and 
+---
+02_karpukhin2020_dpr_9 | result, any open-domain QA system needs to include an efficient retriever component that can select a small set of relevant texts, before applying the reader to extract the answer (Chen et al., 2017).4 Formally speaking, a retriever R : (q, C) → CF is a function that takes as input a question q and a corpus C and returns a much smaller filter set of texts CF ⊂ C, where |CF | = k  |C|. For a fixed k, a retriever can be evaluated in isolation on top-k retrieval accuracy, which is the fraction of questions for which CF contains a span that answers the question.
+
+3
+
+Dense Passage Retriever (DPR)
+
+We focus our research in this work on improving the retrieval component in open-domain QA. Given a collection of M text passages, the goal of our dense passage retriever (DPR) is to index all the pas
+---
+02_karpukhin2020_dpr_2 | then (2) a machine reader can thoroughly examine the retrieved contexts and identify the correct answer (Chen et al., 2017). Although reducing open-domain QA to machine reading is a very reasonable strategy, a huge performance degradation is often observed in practice2 , indicating the needs of improving retrieval. ∗
+
+Equal contribution The code and trained models have been released at https://github.com/facebookresearch/DPR. 2 For instance, the exact match score on SQuAD v1.1 drops from above 80% to less than 40% (Yang et al., 2019a). 1
+
+Retrieval in open-domain QA is usually implemented using TF-IDF or BM25 (Robertson and Zaragoza, 2009), which matches keywords efficiently with an inverted index and can be seen as representing the question and context in highdimensional, sparse vectors (
+---
+01_lewis2020_rag_original_39 | L as more documents are retrieved.
+
+5
+
+Related Work
+
+Single-Task Retrieval Prior work has shown that retrieval improves performance across a variety of NLP tasks when considered in isolation. Such tasks include open-domain question answering [5, 29], fact checking [56], fact completion [48], long-form question answering [12], Wikipedia article generation [36], dialogue [41, 65, 9, 13], translation [17], and language modeling [19, 27]. Our work unifies previous successes in incorporating retrieval into individual tasks, showing that a single retrieval-based architecture is capable of achieving strong performance across several tasks. 8
+
+General-Purpose Architectures for NLP Prior work on general-purpose architectures for NLP tasks has shown great success without the use of retrieval. A sin
+---
+03_liu2023_lost_in_the_middle_11 | , none or many of the top k documents may contain the answer in the open-domain QA setting. When retrieving from Wikipedia to answer queries from NaturalQuestions-Open, we find that model performance saturates long before retriever recall saturates, indicating that current models fail to effectively use additional retrieved documents—using 50 documents instead of 20 retrieved documents only marginally improves performance (∼1.5% for GPT-3.5-Turbo and ∼1% for claude-1.3). Our analysis provides a better understanding of how language models use their input context and introduces new evaluation protocols for future longcontext models; to claim that a language model can robustly use information within long input contexts, it is necessary to show that its performance is minimally affected by the
+---
+16 | conceptual | How does SELF-RAG use reflection tokens to improve both training and inference?
+---
+09_gupta2024_rag_comprehensive_34 | ty of context provided to generative models in tasks like open-domain question answering and fact verification, addresses issues of over- or under-reliance on retrieved passages, which can lead to problems such as hallucinations in the generated outputs. The method improves context quality by identifying useful context through lexical and information-theoretic approaches and training context filtering models to refine retrieved contexts during test time. Reflection Token is a key attribute of Self-reflective Retrieval Augmented-Generation (Self-RAG) (Asai et. al. 2023), a novel framework designed to improve the factual accuracy of large language models (LLMs) by combining retrieval with self-reflection. Unlike traditional methods that retrieve and incorporate a fixed number of passages, Se
+---
+08_asai2023_self_rag_1 | ardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called Self-Reflective Retrieval-Augmented Generation (S ELF -R AG) that enhances an LM’s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called reflection tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that S ELF R AG (7B and 13B parameters) significantly outperforms state-of-the-art LLMs and retrieval-a
+---
+08_asai2023_self_rag_27 | f the output, y (or yT ), C predicts the overall utility token I S U SE , and an augmented output with reflection tokens and the original input pair is added to Dgen . See the example training data in Figure 2. Generator learning. We train the generator model M by training on the curated corpus augmented with reflection tokens Dgen using the standard next token objective: max E(x,y,r)∼Dgen log pM (y, r|x). M
+
+fi
+
+(2)
+
+Unlike C training (Eq. 1), M learns to predict the target output as well as the reflection tokens. During training, we mask out the retrieved text chunks (surrounded by <p> and </p> in Figure 2) for loss calculation and expand the original vocabulary V with a set of reflection tokens { Critique , Retrieve }. Connections to prior work on learning with critique. Recent work inc
+---
+08_asai2023_self_rag_24 | tokens and then distill their knowledge into an in-house C. For each group of reflection tokens, we randomly sample instances from the original training data: {X sample , Y sample } ∼ {X, Y }. As different reflection token groups have their own definitions and input, as shown in Table 1, we use different instruction prompts for them. Here, we use Retrieve as an example. We prompt GPT-4 with a type-specific instruction (“Given an instruction, make a judgment on whether finding some external documents from the web helps to generate a better response.”) followed by few-shot demonstrations I the original task input x and output y to predict an appropriate reflection token as text: p(r|I, x, y). Manual assessment reveals that GPT-4 reflection token predictions show high agreement with human eva
+---
+08_asai2023_self_rag_9 | uses critique tokens to assess its own predictions after each generated segment as an integral part of the generation output. S ELF -R AG further enables a customizable decoding algorithm to satisfy hard or soft constraints, which are defined by reflection token predictions. In particular, our inference-time algorithm enables us to (1) flexibly adjust retrieval frequency for different downstream applications and (2) customize models’ behaviors to user preferences by leveraging reflection tokens through segment-level beam search using the weighted linear sum of the reflection token probabilities as segment score.
+
+fi
+
+fl
+
+Empirical results on six tasks, including reasoning and long-form generation, demonstrate that S ELF R AG significantly outperforms pre-trained and instruction-tuned LLMs 
+---
+17 | cross_paper | How does Self-RAG extend the original RAG framework?
+---
+07_yan2024_crag_74 |  As CRAG is a plug-and-play method, all generation models that can be utilized in RAG fit our approach as well. To be consistent with baselines for comparison, we adopted LLaMA2 (Touvron et al., 2023b) for the generation. We first introduced the LLaMA2-hf7b from huggingface to generate responses. Since Self-RAG (Asai et al., 2024) fine-tuned LLaMA2 and reached a new state-of-the-art performance on several tasks, we further utilized the launched model, SelfRAG-LLaMA2-7b, as a new generator to be consistent with their work and study the specific improvement of our method. Self-CRAG: To demonstrate that our plug-andplay approach can be utilized in other concurrent studies, we specifically designed to insert our CRAG into the Self-RAG (Asai et al., 2024) framework and named it Self-CRAG. Self-
+---
+07_yan2024_crag_45 | ope of the retrieved knowledge. The results in Table 5 show that consistently supplementing RAG or Self-RAG with web search knowledge can improve the performance in most cases (except Self-RAG w. web using the original LLaMA2 model), though the improvement remains limited. Furthermore, augmenting RAG or SelfRAG with the proposed self-correction mechanism significantly outperformed the models consistently supplemented with web search knowledge in all cases. This finding confirms that the observed advancements are primarily attributable to the proposed self-correction mechanism. 5.8
+
+Computational Overhead Analysis
+
+To illustrate that our self-correction mechanism serves as a lightweight, plug-and-play solution for various RAG-based frameworks, we measured the computational overhead. FLOPs p
+---
+09_gupta2024_rag_comprehensive_38 | emains advantageous. To balance performance and cost, the paper introduces Self-Route. This method dynamically directs queries to either RAG or LC based on model self-reflection, optimizing both computation cost and performance. This study offers valuable insights into the optimal application of RAG and LC in handling long-context tasks. Nguyen et. al., 2024 introduce SFR-RAG , a small but highly efficient Retrieval Augmented Generation (RAG) model, which is designed to enhance the integration of external contextual information into Large Language Models (LLMs) while minimizing hallucinations. LA-RAG (Li et. al., 2024), a novel Retrieval-Augmented Generation (RAG) paradigm designed to enhance Automatic Speech Recognition (ASR) in large language models (LLMs). One of the key benefits of LA-
+---
+07_yan2024_crag_46 | rediction formulas in Narayanan et al. (2021) were employed, with the results presented in Table 6 which shows the predicted FLOPs per token on GPUs. Due to the adaptive nature of Self-RAG, which varies its generation strategies based on input, the computational overhead cannot be precisely determined. Therefore, we present an estimated range instead. Additionally, we conducted the experiments on PopQA to assess the average execution time per instance in practice, as detailed in Table 6. The findings indicate that the self-correction mechanism incurs only modest computational overhead
+
+while significantly enhancing performance, thereby validating its lightweight nature.
+
+6
+
+Conclusion & Limitation
+
+This paper studies the problem where RAG-based approaches are challenged if retrieval goes w
+---
+07_yan2024_crag_43 | e of Self-RAG and Self-CRAG dropped as the retrieval performance dropped, indicating that the generator relied heavily on the quality of the retriever. Furthermore, as the retrieval performance dropped, the generation performance of Self-CRAG dropped more slightly than that of Self-RAG. These results imply the superiority of Self-CRAG over Self-RAG on enhancing the robustness to retrieval performance. 5.7
+
+Consistent Supplementation of Web Search Knowledge
+
+This paper highlights the necessity of enhancing the retrieved context by incorporating additional information when the initial retrieval results are irrelevant and unreliable. Meanwhile, it is also crucial to confirm that the primary improvements in our method stem from the self-correction mech-
+
+RAG CRAG Self-RAG Self-CRAG
+
+TFLOPs pe
+---
+21 | factual | What are the three metrics used by RAGAS to evaluate a RAG pipeline without reference answers?
+---
+04_wang2024_rag_best_practices_94 | s RAG capabilities, we evenly collect a total of 500 entries from NQ, TriviaQA, HotPotQA, 2WikiMultiHopQA and MuSiQue. Each entry is a “question, gold document, gold answer” triple. Metrics We use token-level F1 score and EM score for Open-Domain QA and MultiHop QA tasks, and accuracy for others. We use a more lenient EM score, which evaluates performance based on whether the model generations include gold answers instead of strictly exact matching [74]. Towards RAG capabilities evaluation, we adopt four metrics from RAGAs, including Faithfulness, Context Relevancy, Answer Relevancy, and Answer Correctness. Faithfulness measures how factually consistent the generated answer is with the retrieved context. An answer is considered faithful if all claims made can be directly inferred from the 
+---
+06_saad2023_ares_10 | ., 2023). In the context of knowledge-intensive NLP tasks, LLMs have been explored for assessing attribution and factuality in LLMs (Min et al., 2023; Gekhman et al., 2023; Yue et al., 2023). New guidelines like LongEval (Krishna et al., 2023) and datasets like Hagrid and ALCE (Kamalloo et al., 2023; Gao et al., 2023) provide resources for analyzing knowledge-intensive LLM pipelines. The two most-closely related projects to ARES are EXAM (Sander and Dietz, 2021) and RAGAS (James and Es, 2023). To evaluate RAG systems, the EXAM metric estimates how many exam questions a reader (simulated as a QA system) can answer correctly based on the generated response. This requires a set of queries with several associated sub-questions each, which adds a burden that ARES does not bring. RAGAS is based 
+---
+06_saad2023_ares_4 | ability to various evaluation contexts and no guarantees about quality. To evaluate RAG systems rapidly and accurately, we propose ARES, the Automated RAG Evaluation System. ARES is the first automated RAG evaluation system to generate tailored LLM judges for each component of a RAG pipeline, leading to substantial boosts in evaluation precision and accuracy compared to existing approaches like RAGAS. Furthermore, unlike existing RAG evaluation systems, ARES provides confidence intervals for its scoring by leveraging prediction-powered inference (PPI; Angelopoulos et al. 2023). Given a corpus of documents and a RAG system, ARES reports three evaluation scores: context relevance (is the retrieved information pertinent to the test question), answer faithfulness (is the response generated by 
+---
+04_wang2024_rag_best_practices_49 | sive Evaluation
+
+We conducted extensive experiments across various NLP tasks and datasets to assess the performance of RAG systems. Specifically: (I) Commonsense Reasoning; (II) Fact Checking; (III) Open-Domain QA; (IV) MultiHop QA; (V) Medical QA. For further details on the tasks and their corresponding datasets, please refer to Appendix A.6. Furthermore, we evaluated the RAG capabilities on subsets extracted from these datasets, employing the metrics recommended in RAGAs [51], including Faithfulness, Context Relevancy, Answer Relevancy, and Answer Correctness. Additionally, we measured Retrieval Similarity by computing the cosine similarity between retrieved documents and gold documents. We used accuracy as the evaluation metric for the tasks of Commonsense Reasoning, Fact Checking, and 
+---
+06_saad2023_ares_70 | d Annotations Kendall’s Tau for RAGAS Kendall’s Tau for GPT-3.5 Judge Kendall’s Tau for ARES LLM Judge Kendall’s Tau for ARES RAGAS Accuracy GPT-3.5 Accuracy ARES Accuracy
+
+WoW
+
+FEVER
+
+C.R.
+
+A.R.
+
+C.R.
+
+A.R.
+
+C.R.
+
+A.R.
+
+0.73
+
+0.78
+
+0.73
+
+0.73
+
+0.73
+
+0.82
+
+0.82
+
+0.82
+
+0.73
+
+0.82
+
+0.73
+
+0.87
+
+0.82
+
+0.87
+
+0.82
+
+0.82
+
+0.64
+
+0.87
+
+0.91
+
+0.96
+
+0.91
+
+1.0
+
+0.73
+
+0.87
+
+1.0
+
+0.96
+
+0.91
+
+1.0
+
+0.82
+
+1.0
+
+35.9% 80.5% 85.6%
+
+68.2% 91.2% 93.3%
+
+44.4% 81.2% 84.5%
+
+80.1% 83.5% 88.2%
+
+21.4% 61.3% 70.4%
+
+75.9% 54.5% 84.0%
+
+Table 5: ARES Ranking on Real-World RAG Systems: For scoring context relevance and answer relevance (C.R. and A.R. in the table, respectively), we compare ARES with our fine-tuned LLM judges against sampled annotations benchmark, RAGAS, and a few-shot GPT-3.5 judge. For our sampled annota
+---
