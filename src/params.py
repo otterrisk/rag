@@ -1,3 +1,4 @@
+from collections import defaultdict
 from dataclasses import dataclass, fields
 
 from src.chunking import ChunkingStrategy
@@ -49,3 +50,7 @@ RETRIEVAL_PARAMS = [
     RetrievalParams('nomic-embed-text', ChunkingStrategy.FIXED, StrategyParams(1600)),
     RetrievalParams('nomic-embed-text', ChunkingStrategy.SLIDING, StrategyParams(1600, 800)),
 ]
+
+GROUPED_PARAMS = defaultdict(dict)
+for p in RETRIEVAL_PARAMS:
+    GROUPED_PARAMS[p.params.size][p.strategy] = p

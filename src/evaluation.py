@@ -1,6 +1,6 @@
 from src.annotation import find_all_relevant
-from src.chunking import ChunkingStrategy
 from src.io import golden_dataset
+from src.params import RetrievalParams
 from src.vectorstore import get_collection, query_collection
 
 
@@ -23,8 +23,8 @@ def mean(vals: list[float]) -> float:
     return sum(vals) / len(vals)
 
 
-def metrics(strategy: ChunkingStrategy, top_k: int):
-    collection = get_collection(strategy)
+def metrics(p: RetrievalParams, top_k: int):
+    collection = get_collection(p)
     rak, mrr = [], []
     for record in list(golden_dataset()):
         if record["type"] == "negative":

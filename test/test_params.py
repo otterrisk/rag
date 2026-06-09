@@ -1,7 +1,7 @@
 import unittest
 
 from src.chunking import ChunkingStrategy
-from src.params import RetrievalParams, StrategyParams
+from src.params import RetrievalParams, StrategyParams, GROUPED_PARAMS
 
 
 class TestStrategyParams(unittest.TestCase):
@@ -60,6 +60,21 @@ class TestRetrievalParams(unittest.TestCase):
     def test_upack_params_with_step(self):
         p = RetrievalParams('nomic-embed-text', ChunkingStrategy.FIXED, StrategyParams(1600, 800))
         self.assertEqual({**p.params}, {'size': 1600, 'step': 800})
+
+
+class TestParamsBySize(unittest.TestCase):
+
+    def test_params_by_size(self):
+        self.assertEqual(
+            {'model': 'nomic-embed-text', 'strategy': 'fixed', 'size': 200},
+            {**GROUPED_PARAMS[ChunkingStrategy.FIXED][200]}
+        )
+
+    def test_iter_by_strategy(self):
+        for size in GROUPED_PARAMS.keys():
+            print(f"Size: {size}")
+            for strategy in GROUPED_PARAMS[size].keys():
+                print(f"Strategy: {strategy}, params: {GROUPED_PARAMS[size][strategy]}")
 
 
 if __name__ == '__main__':
