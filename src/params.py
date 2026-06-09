@@ -49,8 +49,14 @@ RETRIEVAL_PARAMS = [
     RetrievalParams('nomic-embed-text', ChunkingStrategy.SLIDING, StrategyParams(800, 400)),
     RetrievalParams('nomic-embed-text', ChunkingStrategy.FIXED, StrategyParams(1600)),
     RetrievalParams('nomic-embed-text', ChunkingStrategy.SLIDING, StrategyParams(1600, 800)),
+    RetrievalParams('mxbai-embed-large', ChunkingStrategy.FIXED, StrategyParams(200)),
+    RetrievalParams('mxbai-embed-large', ChunkingStrategy.SLIDING, StrategyParams(200, 100)),
+    RetrievalParams('mxbai-embed-large', ChunkingStrategy.FIXED, StrategyParams(400)),
+    RetrievalParams('mxbai-embed-large', ChunkingStrategy.SLIDING, StrategyParams(400, 200)),
+    RetrievalParams('mxbai-embed-large', ChunkingStrategy.FIXED, StrategyParams(800)),
+    RetrievalParams('mxbai-embed-large', ChunkingStrategy.SLIDING, StrategyParams(800, 400)),
 ]
 
-GROUPED_PARAMS = defaultdict(dict)
+GROUPED_PARAMS = defaultdict(lambda: defaultdict(dict))
 for p in RETRIEVAL_PARAMS:
-    GROUPED_PARAMS[p.params.size][p.strategy] = p
+    GROUPED_PARAMS[p.model][p.params.size][p.strategy] = p

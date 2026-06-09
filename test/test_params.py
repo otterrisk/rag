@@ -67,14 +67,16 @@ class TestParamsBySize(unittest.TestCase):
     def test_params_by_size(self):
         self.assertEqual(
             {'model': 'nomic-embed-text', 'strategy': 'fixed', 'size': 200},
-            {**GROUPED_PARAMS[ChunkingStrategy.FIXED][200]}
+            {**GROUPED_PARAMS['nomic-embed-text'][200][ChunkingStrategy.FIXED]}
         )
 
     def test_iter_by_strategy(self):
-        for size in GROUPED_PARAMS.keys():
-            print(f"Size: {size}")
-            for strategy in GROUPED_PARAMS[size].keys():
-                print(f"Strategy: {strategy}, params: {GROUPED_PARAMS[size][strategy]}")
+        for model in GROUPED_PARAMS.keys():
+            print(f"Model: {model}")
+            for size in GROUPED_PARAMS[model].keys():
+                print(f"Size: {size}")
+                for strategy in GROUPED_PARAMS[model][size].keys():
+                    print(f"Strategy: {strategy}, params: {GROUPED_PARAMS[model][size][strategy]}")
 
 
 if __name__ == '__main__':

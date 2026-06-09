@@ -1,4 +1,5 @@
 from src.annotation import find_all_relevant
+from src.embedding import embed
 from src.io import golden_dataset
 from src.params import RetrievalParams
 from src.vectorstore import get_collection, query_collection
@@ -32,7 +33,11 @@ def metrics(p: RetrievalParams, top_k: int):
         question = record["question"]
         refs = [(r["quote"], r["filename"]) for r in record["sources"]]
         relevant = find_all_relevant(collection, refs)
-        retrieved = query_collection(collection, question, top_k=top_k)["ids"][0]
+        query_embedding = embed(question, model=p.model)
+        retrieved = collection.query(
+            query_embeddings=[query_embedding],
+            n_results=top_k,
+        )["ids"][0]
         rak.append(recall_at_k(relevant, retrieved, top_k))
         mrr.append(mean_reciprocal_rank(relevant, retrieved))
     return rak, mrr

@@ -7,7 +7,7 @@ TXTS    := $(patsubst $(PAPERS_DIR)/%.pdf, $(TEXTS_DIR)/%.txt, $(PDFS))
 FIXED   := $(patsubst $(TEXTS_DIR)/%.txt, $(EMB_DIR)/%__fixed.pkl,  $(TXTS))
 SLIDING := $(patsubst $(TEXTS_DIR)/%.txt, $(EMB_DIR)/%__sliding.pkl, $(TXTS))
 
-.PHONY: all texts embeddings vectorstore clean-vectorstore clean
+.PHONY: all texts embeddings vectorstore clean-vectorstore clean metrics plots
 
 all: embeddings
 
@@ -29,6 +29,12 @@ vectorstore:
 
 clean-vectorstore:
 	rm -rf data/chromadb
+
+metrics:
+	uv run python scripts/compute_metrics.py
+
+plots:
+	uv run python scripts/plot_metrics.py
 
 clean:
 	rm -f $(TEXTS_DIR)/*.txt $(EMB_DIR)/*.pkl
