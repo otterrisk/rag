@@ -1,9 +1,18 @@
 import unittest
 
 from src import chunking
+from src.chunking import CHUNKING, ChunkingStrategy
+from src.params import RetrievalParams, StrategyParams
 
 
 class TestFixedChunking(unittest.TestCase):
+
+    def test_calling(self):
+        p = RetrievalParams('nomic-embed-text', ChunkingStrategy.FIXED, StrategyParams(300))
+        CHUNKING[p.strategy](text="abc", **p.params)
+        self.assertEqual({**p.params}, {'size': 300})
+
+
 
     def test_something(self):
         inp = 'abcd'
