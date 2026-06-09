@@ -1,7 +1,4 @@
 {
-  "chunk_size": 200,
-  "sliding_step": 100,
-  "n_questions": 19,
   "fixed": {
     "k1": {
       "recall": 0.1053,
